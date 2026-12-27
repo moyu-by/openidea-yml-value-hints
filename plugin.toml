@@ -1,0 +1,47 @@
+id = "moyu-by.yml-value-hints"
+name = "YML Value Hints"
+version = "0.1.0"
+description = "在 application*.yml / *.properties、@Value 和 @ConfigurationProperties 旁内联显示 Spring Boot 最终生效的配置值与覆盖来源（profile、.env、Run Configuration 环境变量、-D 参数与默认值）。Effective Spring Boot configuration values with override chain."
+authors = ["moyu-by"]
+homepage = "https://github.com/moyu-by/openidea-yml-value-hints"
+license = "MIT"
+change-notes = "0.1.0 — 首个版本：支持 application*.yml/properties 占位符解析、@Value 与 @ConfigurationProperties 字段内联提示、完整覆盖链悬停、按项目切换激活 profile。"
+categories = ["frameworks", "tools"]
+icon = "icon.svg"
+icon-dark = "icon-dark.svg"
+engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
+activation = [
+  "on-language:yaml",
+  "on-language:properties",
+  "on-language:java",
+  "on-language:kotlin",
+  "on-command:refresh",
+  "on-command:switch-profile",
+]
+
+[capabilities]
+required = ["project.read"]
+
+[[contributes.providers]]
+kinds = ["inlay-hints", "hover"]
+languages = ["yaml", "properties", "java", "kotlin"]
+
+[contributes.settings]
+title = "YML Value Hints"
+
+[[contributes.settings.pages]]
+id = "main"
+title = "YML Value Hints"
+schema = "settings.schema.json"
+
+[[contributes.commands]]
+id = "refresh"
+title = "YML Value Hints: Refresh Hints"
+category = "YML Value Hints"
+
+[[contributes.commands]]
+id = "switch-profile"
+title = "YML Value Hints: Switch Active Spring Profile"
+category = "YML Value Hints"
+

@@ -1,0 +1,9 @@
+/target
+/dist/
+*.oiplugin
+*.key
+
+/.cargo/config.toml
+registry/
+release/
+/Cargo.lock

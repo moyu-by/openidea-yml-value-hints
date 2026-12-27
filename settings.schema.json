@@ -1,0 +1,36 @@
+{
+  "properties": {
+    "defaultProfile": {
+      "type": "string",
+      "title": "Active Spring profile override (全局覆盖)",
+      "description": "Override the active Spring profile for all projects (leave empty to use spring.profiles.active from config, or use the Switch Active Spring Profile command).",
+      "default": "",
+      "group": "General"
+    },
+    "showYamlHints": {
+      "type": "boolean",
+      "title": "Show effective value hints in YAML / Properties files",
+      "default": true,
+      "group": "General"
+    },
+    "showValueAnnotationHints": {
+      "type": "boolean",
+      "title": "Show resolved values next to @Value annotations",
+      "default": true,
+      "group": "General"
+    },
+    "showConfigurationPropertiesHints": {
+      "type": "boolean",
+      "title": "Show resolved values on @ConfigurationProperties fields",
+      "default": true,
+      "group": "General"
+    },
+    "showSourceTag": {
+      "type": "boolean",
+      "title": "Append source tag (e.g. [application-dev.yml]) to hints",
+      "default": true,
+      "group": "General"
+    }
+  }
+}
+
